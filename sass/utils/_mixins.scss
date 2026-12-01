@@ -1,4 +1,4 @@
-@use './variables' as *;
+@use './vars';
 
 @mixin flex(
   $justify: center,
@@ -13,11 +13,15 @@
   flex-wrap: $wrap;
 }
 
-@mixin bordered($width: 2px, $color: $border-brown, $radius: $radius-md) {
+@mixin bordered(
+  $width: 2px,
+  $color: vars.$border-brown,
+  $radius: vars.$radius-md
+) {
   border: $width solid $color;
   border-radius: $radius;
 }
 
 @mixin transition($property: color) {
-  transition: $property $transition-duration $transition-timing;
+  transition: $property vars.$transition-duration vars.$transition-timing;
 }

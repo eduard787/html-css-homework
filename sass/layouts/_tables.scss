@@ -1,0 +1,16 @@
+@use '../utils/vars';
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 25px;
+}
+
+th,
+td {
+  border: 1px solid vars.$main-text-color;
+  padding: 10px;
+}
+
+th {
+  text-align: center;
+}

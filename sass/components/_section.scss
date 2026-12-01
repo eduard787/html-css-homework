@@ -1,0 +1,12 @@
+@use '../utils/vars';
+
+.content-section {
+  background-color: vars.$bg-color;
+  border-radius: vars.$radius-lg;
+  padding: 25px 0;
+  margin-bottom: 30px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

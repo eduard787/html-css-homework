@@ -1,0 +1,23 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+
+#gallery ul {
+  @include mixins.flex(space-evenly, center, row, wrap);
+  column-gap: 30px;
+  row-gap: 20px;
+}
+
+figure {
+  position: relative;
+}
+
+figcaption {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: vars.$bg-color;
+  color: vars.$main-text-color;
+  padding: 8px 15px;
+  font-weight: 700;
+  @include mixins.bordered(2px, vars.$border-brown, vars.$radius-sm);
+}

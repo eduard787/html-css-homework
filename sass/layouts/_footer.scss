@@ -1,0 +1,13 @@
+@use '../utils/vars';
+
+.page-footer {
+  background-color: vars.$bg-color;
+  font-style: italic;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px 0;
+
+  &::before {
+    content: '✨ ';
+  }
+}

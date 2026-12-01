@@ -1,0 +1,19 @@
+@use './vars';
+
+%reset-spacing {
+  margin: 0;
+  padding: 0;
+}
+
+%accent-interactive {
+  background-color: vars.$accent-color;
+  color: vars.$white-color;
+  transition:
+    background-color vars.$transition-duration vars.$transition-timing,
+    color vars.$transition-duration vars.$transition-timing;
+}
+
+%accent-interactive-hover {
+  background-color: vars.$border-brown;
+  color: vars.$bg-color;
+}

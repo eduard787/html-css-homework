@@ -1,0 +1,41 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+@use '../utils/placeholder';
+
+.scroll-top {
+  @extend %accent-interactive;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 20px;
+  @include mixins.bordered(2px, vars.$border-brown, vars.$radius-md);
+
+  &:hover,
+  &:focus {
+    @extend %accent-interactive-hover;
+  }
+}
+
+button {
+  @extend %accent-interactive;
+  border: none;
+  border-radius: vars.$radius-sm;
+  cursor: pointer;
+  padding: 10px 20px;
+
+  &:hover,
+  &:focus {
+    @extend %accent-interactive-hover;
+  }
+
+  &[type='reset'] {
+    background-color: vars.$input-border-color;
+    color: vars.$main-text-color;
+
+    &:hover,
+    &:focus {
+      background-color: vars.$main-text-color;
+      color: vars.$white-color;
+    }
+  }
+}

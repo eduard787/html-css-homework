@@ -1,0 +1,55 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+
+form {
+  background-color: vars.$form-bg-color;
+  padding: 20px;
+  @include mixins.bordered(2px, vars.$accent-color, vars.$radius-lg);
+}
+
+label + input {
+  border: 1px solid vars.$input-border-color;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='number'],
+select,
+textarea {
+  @include mixins.bordered(1px, vars.$input-border-color, vars.$radius-sm);
+  padding: 8px;
+  margin-bottom: 15px;
+  transition:
+    border-color vars.$transition-duration vars.$transition-timing,
+    background-color vars.$transition-duration vars.$transition-timing;
+}
+
+input {
+  &::placeholder {
+    color: vars.$placeholder-color;
+    font-style: italic;
+  }
+
+  &:required {
+    border-left: 4px solid vars.$accent-color;
+  }
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border: 2px solid vars.$accent-color;
+  background-color: vars.$white-color;
+}
+
+input[type='radio']:checked + label,
+input[type='checkbox']:checked + label {
+  font-weight: 700;
+  color: vars.$border-brown;
+}
+
+/* цей селектор має найбільшу специфічність - (1, 2, 2) */
+#feedback-form form input[type='text']:focus {
+  background-color: vars.$focus-highlight-color;
+}

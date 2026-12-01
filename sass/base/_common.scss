@@ -1,0 +1,86 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+@use '../utils/placeholder';
+
+@keyframes pulseTitle {
+  0% {
+    color: vars.$heading-color;
+  }
+  100% {
+    color: vars.$accent-color;
+  }
+}
+
+body {
+  font-family: vars.$main-font;
+  background-image: url('../images/cat_1.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  color: vars.$main-text-color;
+  font-size: vars.$base-font-size;
+  line-height: calc(24 / 20);
+}
+
+h1,
+h2,
+p,
+ul,
+figure {
+  @extend %reset-spacing;
+}
+
+h1,
+h2 {
+  color: vars.$heading-color;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  animation: pulseTitle 2s ease-in-out infinite alternate;
+}
+
+h2::after {
+  content: '';
+  background-color: vars.$accent-color;
+}
+
+p {
+  margin-bottom: 15px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+ul {
+  list-style: none;
+
+  & > li:first-child {
+    color: vars.$accent-color;
+    order: 0;
+    align-self: center;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: vars.$main-text-color;
+  font-weight: 700;
+  @include mixins.transition(color);
+
+  &:hover,
+  &:focus {
+    color: vars.$white-color;
+  }
+}
+
+main {
+  margin-bottom: 30px;
+}
+
+img {
+  @include mixins.bordered(5px, vars.$border-brown, vars.$radius-md);
+}
