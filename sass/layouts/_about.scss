@@ -1,8 +1,8 @@
-@use '../utils/mixins';
+@use '../utils';
 
 #about {
   .container {
-    @include mixins.flex(flex-start, center, column);
+    @include utils.flex(flex-start, center, column);
     row-gap: 15px;
   }
 

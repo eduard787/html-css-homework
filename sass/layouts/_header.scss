@@ -1,16 +1,15 @@
-@use '../utils/vars';
-@use '../utils/mixins';
+@use '../utils';
 
 .page-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: linear-gradient(to right, vars.$bg-color, vars.$accent-color);
+  background: linear-gradient(to right, utils.$bg-color, utils.$accent-color);
   padding: 20px 0;
   margin-bottom: 30px;
 
   nav ul {
-    @include mixins.flex(space-between, center, row, wrap);
+    @include utils.flex(space-between, center, row, wrap);
     gap: 10px 30px;
   }
 }

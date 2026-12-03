@@ -1,4 +1,4 @@
-@use '../utils/vars';
+@use '../utils';
 
 table {
   border-collapse: collapse;
@@ -7,7 +7,7 @@ table {
 
 th,
 td {
-  border: 1px solid vars.$main-text-color;
+  border: 1px solid utils.$main-text-color;
   padding: 10px;
 }
 

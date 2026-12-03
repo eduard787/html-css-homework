@@ -1,12 +1,11 @@
-@use '../utils/vars';
-@use '../utils/mixins';
+@use '../utils';
 
 #contacts address {
-  @include mixins.flex(center, center);
+  @include utils.flex(center, center);
   gap: 10px;
 
   a:hover,
   a:focus {
-    color: vars.$accent-color;
+    color: utils.$accent-color;
   }
 }

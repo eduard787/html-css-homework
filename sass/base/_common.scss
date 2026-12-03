@@ -1,25 +1,23 @@
-@use '../utils/vars';
-@use '../utils/mixins';
-@use '../utils/placeholder';
+@use '../utils';
 
 @keyframes pulseTitle {
   0% {
-    color: vars.$heading-color;
+    color: utils.$heading-color;
   }
   100% {
-    color: vars.$accent-color;
+    color: utils.$accent-color;
   }
 }
 
 body {
-  font-family: vars.$main-font;
+  font-family: utils.$main-font;
   background-image: url('../images/cat_1.jpg');
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
-  color: vars.$main-text-color;
-  font-size: vars.$base-font-size;
+  color: utils.$main-text-color;
+  font-size: utils.$base-font-size;
   line-height: calc(24 / 20);
 }
 
@@ -33,7 +31,7 @@ figure {
 
 h1,
 h2 {
-  color: vars.$heading-color;
+  color: utils.$heading-color;
   text-align: center;
   margin-bottom: 20px;
 }
@@ -44,7 +42,7 @@ h1 {
 
 h2::after {
   content: '';
-  background-color: vars.$accent-color;
+  background-color: utils.$accent-color;
 }
 
 p {
@@ -59,7 +57,7 @@ ul {
   list-style: none;
 
   & > li:first-child {
-    color: vars.$accent-color;
+    color: utils.$accent-color;
     order: 0;
     align-self: center;
   }
@@ -67,13 +65,13 @@ ul {
 
 a {
   text-decoration: none;
-  color: vars.$main-text-color;
+  color: utils.$main-text-color;
   font-weight: 700;
-  @include mixins.transition(color);
+  @include utils.transition(color);
 
   &:hover,
   &:focus {
-    color: vars.$white-color;
+    color: utils.$white-color;
   }
 }
 
@@ -82,5 +80,5 @@ main {
 }
 
 img {
-  @include mixins.bordered(5px, vars.$border-brown, vars.$radius-md);
+  @include utils.bordered(5px, utils.$border-brown, utils.$radius-md);
 }

@@ -1,6 +1,4 @@
-@use '../utils/vars';
-@use '../utils/mixins';
-@use '../utils/placeholder';
+@use '../utils';
 
 .scroll-top {
   @extend %accent-interactive;
@@ -8,7 +6,7 @@
   bottom: 30px;
   right: 30px;
   padding: 12px 20px;
-  @include mixins.bordered(2px, vars.$border-brown, vars.$radius-md);
+  @include utils.bordered(2px, utils.$border-brown, utils.$radius-md);
 
   &:hover,
   &:focus {
@@ -19,7 +17,7 @@
 button {
   @extend %accent-interactive;
   border: none;
-  border-radius: vars.$radius-sm;
+  border-radius: utils.$radius-sm;
   cursor: pointer;
   padding: 10px 20px;
 
@@ -29,13 +27,13 @@ button {
   }
 
   &[type='reset'] {
-    background-color: vars.$input-border-color;
-    color: vars.$main-text-color;
+    background-color: utils.$input-border-color;
+    color: utils.$main-text-color;
 
     &:hover,
     &:focus {
-      background-color: vars.$main-text-color;
-      color: vars.$white-color;
+      background-color: utils.$main-text-color;
+      color: utils.$white-color;
     }
   }
 }

@@ -1,8 +1,8 @@
-@use '../utils/vars';
+@use '../utils';
 
 .content-section {
-  background-color: vars.$bg-color;
-  border-radius: vars.$radius-lg;
+  background-color: utils.$bg-color;
+  border-radius: utils.$radius-lg;
   padding: 25px 0;
   margin-bottom: 30px;
 

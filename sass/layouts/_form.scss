@@ -1,14 +1,13 @@
-@use '../utils/vars';
-@use '../utils/mixins';
+@use '../utils';
 
 form {
-  background-color: vars.$form-bg-color;
+  background-color: utils.$form-bg-color;
   padding: 20px;
-  @include mixins.bordered(2px, vars.$accent-color, vars.$radius-lg);
+  @include utils.bordered(2px, utils.$accent-color, utils.$radius-lg);
 }
 
 label + input {
-  border: 1px solid vars.$input-border-color;
+  border: 1px solid utils.$input-border-color;
 }
 
 input[type='text'],
@@ -16,22 +15,22 @@ input[type='email'],
 input[type='number'],
 select,
 textarea {
-  @include mixins.bordered(1px, vars.$input-border-color, vars.$radius-sm);
+  @include utils.bordered(1px, utils.$input-border-color, utils.$radius-sm);
   padding: 8px;
   margin-bottom: 15px;
   transition:
-    border-color vars.$transition-duration vars.$transition-timing,
-    background-color vars.$transition-duration vars.$transition-timing;
+    border-color utils.$transition-duration utils.$transition-timing,
+    background-color utils.$transition-duration utils.$transition-timing;
 }
 
 input {
   &::placeholder {
-    color: vars.$placeholder-color;
+    color: utils.$placeholder-color;
     font-style: italic;
   }
 
   &:required {
-    border-left: 4px solid vars.$accent-color;
+    border-left: 4px solid utils.$accent-color;
   }
 }
 
@@ -39,17 +38,17 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border: 2px solid vars.$accent-color;
-  background-color: vars.$white-color;
+  border: 2px solid utils.$accent-color;
+  background-color: utils.$white-color;
 }
 
 input[type='radio']:checked + label,
 input[type='checkbox']:checked + label {
   font-weight: 700;
-  color: vars.$border-brown;
+  color: utils.$border-brown;
 }
 
 /* цей селектор має найбільшу специфічність - (1, 2, 2) */
 #feedback-form form input[type='text']:focus {
-  background-color: vars.$focus-highlight-color;
+  background-color: utils.$focus-highlight-color;
 }

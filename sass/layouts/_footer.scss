@@ -1,7 +1,7 @@
-@use '../utils/vars';
+@use '../utils';
 
 .page-footer {
-  background-color: vars.$bg-color;
+  background-color: utils.$bg-color;
   font-style: italic;
   font-weight: 700;
   text-align: center;
